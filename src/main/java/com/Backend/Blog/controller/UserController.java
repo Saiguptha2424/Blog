@@ -2,6 +2,7 @@ package com.Backend.Blog.controller;
 
 import com.Backend.Blog.payloads.UserDto;
 import com.Backend.Blog.service.UserService;
+import com.Backend.Blog.utils.JWTService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -42,5 +43,22 @@ public class UserController {
     public ResponseEntity<List<UserDto>> getAllUsers(){
         List<UserDto> userDtos=userService.getAllUsers();
         return ResponseEntity.ok(userDtos);
+    }
+
+    @Autowired
+    private JWTService jwtService;
+
+    @GetMapping("/validate-token")
+    public ResponseEntity<?> validateToken(@RequestHeader("Authorization") String authHeader) {
+        try {
+            if (authHeader != null && authHeader.startsWith("Bearer ")) {
+                String token = authHeader.substring(7);
+                String username = jwtService.extractUserName(token);
+                return ResponseEntity.ok("Token valid for user: " + username);
+            }
+            return ResponseEntity.badRequest().body("Invalid Authorization header");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Token validation failed: " + e.getMessage());
+        }
     }
 }

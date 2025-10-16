@@ -8,11 +8,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import javax.security.auth.Subject;
 import java.util.Date;
 
 @Component
-public class JWTUtil {
+public class JWTService {
     private final long EXPIRATION_TIME=1000*60*60;
     private final String SECRET = "my-super-secret-key-that-is-long-enough-1234567890!@#";
     private final SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes());
@@ -41,9 +40,9 @@ public class JWTUtil {
                 .getBody();
     }
 
-    public boolean validateToken(String userName, UserDetails userDetails, String token){
-        // TODO - check if username is same as the user name in the userdetails
-        return userName.equals(userDetails.getUsername()) && !isTokenExpired(token);
+    public boolean validateToken(String token, UserDetails userDetails) {
+        final String username = extractUserName(token);
+        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 
     private boolean isTokenExpired(String token) {

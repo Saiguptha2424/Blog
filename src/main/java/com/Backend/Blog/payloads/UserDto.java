@@ -22,7 +22,7 @@ public class UserDto {
     @Email(message = "Enter valid email")
     private String email;
     @NotEmpty
-    @Size(min = 3,max = 8,message = "characters must be with in 3 and 8")
+    @Size(min = 3,max = 10,message = "characters must be with in 3 and 8")
     private String password;
     private String userName;
     @Size(min = 6,max = 50,message = "characters must be with in 6 and 50")
