@@ -27,4 +27,6 @@ public class UserDto {
     private String userName;
     @Size(min = 6,max = 50,message = "characters must be with in 6 and 50")
     private String about;
+
+    private String role;
 }

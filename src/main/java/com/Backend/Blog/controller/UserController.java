@@ -7,20 +7,28 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/users/api")
+@RequestMapping("blog/users/api")
 public class UserController {
     @Autowired
     private UserService userService;
 
     @PostMapping("/register")
     public ResponseEntity<UserDto> createUser(@RequestBody @Valid UserDto userDto){
+        userDto.setRole("USER");
         UserDto userDto1=userService.createUser(userDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(userDto1);
+
+    }
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/register/admin")
+    public ResponseEntity<UserDto> createAdminUser(@RequestBody UserDto userDto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createAdminUser(userDto));
 
     }
     @PutMapping("/{id}")

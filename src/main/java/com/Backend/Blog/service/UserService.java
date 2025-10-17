@@ -10,4 +10,5 @@ public interface UserService {
     UserDto getUserById(int id);
     List<UserDto> getAllUsers();
     void deleteUser(int id);
+    UserDto createAdminUser(UserDto userDto);
 }

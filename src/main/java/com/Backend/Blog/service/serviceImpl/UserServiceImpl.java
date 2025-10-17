@@ -12,6 +12,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 @Service
 public class UserServiceImpl implements UserService {
@@ -23,8 +24,26 @@ public class UserServiceImpl implements UserService {
     ModelMapper modelMapper;
     @Override
     public UserDto createUser(UserDto userDto) {
-        User user=dtoToEntity(userDto);
-        user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
+        User user=new User();
+        user.setPassword(bCryptPasswordEncoder.encode(userDto.getPassword()));
+        user.setUserName(userDto.getUserName());
+        user.setRole("USER");
+        user.setEmail(userDto.getEmail());
+        user.setAbout(userDto.getAbout());
+        user.setName(userDto.getName());
+        User user1=userRepository.save(user);
+        UserDto savedUser=entityToDto(user1);
+        return savedUser;
+    }
+    @Override
+    public UserDto createAdminUser(UserDto userDto) {
+        User user=new User();
+        user.setPassword(bCryptPasswordEncoder.encode(userDto.getPassword()));
+        user.setUserName(userDto.getUserName());
+        user.setRole("ADMIN");
+        user.setEmail(userDto.getEmail());
+        user.setAbout(userDto.getAbout());
+        user.setName(userDto.getName());
         User user1=userRepository.save(user);
         UserDto savedUser=entityToDto(user1);
         return savedUser;
